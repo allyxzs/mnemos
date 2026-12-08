@@ -11,7 +11,7 @@ from mnemos.security.sanitizer import MemoryPoisoningError
 
 async def run_demo() -> None:
     print("=====================================================================")
-    print("   MNEMOS v2.5 - SOVEREIGN HYPER-COGNITIVE & SELF-HEALING ENGINE     ")
+    print("   MNEMOS 3.0 - LOCAL MEMORY OBSERVATORY & COGNITIVE ENGINE     ")
     print("=====================================================================\n")
 
     engine = MnemosEngineV2(working_memory_limit=3)
