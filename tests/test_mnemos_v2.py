@@ -26,7 +26,7 @@ async def test_tri_tier_eviction_and_merkle_integrity() -> None:
 @pytest.mark.asyncio
 async def test_self_healing_ledger_recovery() -> None:
     engine = MnemosEngineV2(working_memory_limit=3)
-    node = await engine.remember("Chave pública de verificação soberana v2.5.", importance=0.95)
+    node = await engine.remember("Chave pública de verificação soberana v3.0.", importance=0.95)
     original_content = node.content
 
     engine._nodes[node.id].content = "CHAVE FALSA INJETADA"

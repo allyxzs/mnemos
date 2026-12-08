@@ -12,3 +12,8 @@ build/
 *.db
 *.db-shm
 *.db-wal
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.key

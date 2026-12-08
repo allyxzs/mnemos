@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mnemos"
-version = "2.5.0"
-description = "Mnemos v2.5 - Sovereign Hyper-Cognitive Memory, Self-Healing Merkle-DAG & Hybrid BM25+Vector+Graph Engine"
+version = "3.0.0"
+description = "Mnemos 3.0 — local semantic memory engine with hybrid recall, graph relations, cryptographic integrity and a private web dashboard"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -28,6 +28,9 @@ mnemos = "mnemos.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+mnemos = ["web/*.html", "web/*.svg"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

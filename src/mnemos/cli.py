@@ -5,6 +5,7 @@ import sys
 import time
 
 from mnemos.core.engine import MnemosEngineV2
+from mnemos.dashboard import run_dashboard
 from mnemos.security.sanitizer import MemoryPoisoningError
 
 
@@ -64,7 +65,7 @@ async def run_demo() -> None:
 
 async def run_audit() -> None:
     engine = MnemosEngineV2(working_memory_limit=2)
-    n1 = await engine.remember("Auditoria criptográfica de CI do Mnemos v2.5.", importance=0.9)
+    n1 = await engine.remember("Auditoria criptográfica de CI do Mnemos 3.0.", importance=0.9)
     await engine.remember(
         "Verificação de grafo semântico e cadeia Merkle.",
         importance=0.85,
@@ -109,14 +110,17 @@ async def run_benchmark() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Mnemos v2.5 Sovereign CLI")
+    parser = argparse.ArgumentParser(description="Mnemos 3.0 Memory Observatory")
     parser.add_argument(
         "command",
-        choices=["demo", "audit", "benchmark"],
+        choices=["demo", "audit", "benchmark", "serve"],
         nargs="?",
         default="demo",
-        help="Comando a ser executado (demo | audit | benchmark)",
+        help="Comando: demo | audit | benchmark | serve",
     )
+    parser.add_argument("--host", default="127.0.0.1", help="Endereço do painel (padrão: loopback local)")
+    parser.add_argument("--port", type=int, default=8765, help="Porta HTTP do painel (padrão: 8765)")
+    parser.add_argument("--db", default=None, help="Caminho do banco SQLite persistente")
     args = parser.parse_args()
     if args.command == "demo":
         asyncio.run(run_demo())
@@ -124,6 +128,8 @@ def main() -> None:
         asyncio.run(run_audit())
     elif args.command == "benchmark":
         asyncio.run(run_benchmark())
+    elif args.command == "serve":
+        run_dashboard(host=args.host, port=args.port, db_path=args.db)
 
 
 if __name__ == "__main__":

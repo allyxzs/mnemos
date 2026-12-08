@@ -32,7 +32,7 @@ def tokenize(text: str) -> List[str]:
 
 class MnemosEngineV2:
     """
-    Orquestrador Cognitivo Mnemos v2.5:
+    Motor cognitivo Mnemos 3.0:
     - Camadas L1 (Working), L2 (Episodic Ebbinghaus), L3 (Semantic Knowledge Graph)
     - Quad-Fusion Recall (Vector + Okapi BM25 + Ebbinghaus + Graph Spreading Activation)
     - Auditoria Merkle-DAG + HMAC-SHA256 com Auto-Cura (Self-Healing)
